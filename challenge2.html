@@ -96,13 +96,33 @@ h1 .wave { display: block; width: min(600px, 44vw); height: 14px; margin-top: -2
 .gb-board { padding-bottom: calc(var(--u) * 1.8); }
 /* 動態示意：長桌、容器、彈跳的乒乓球 */
 .pp-scene { position: relative; flex: 1; min-height: 0; }
+.gb-board { flex-direction: row; align-items: stretch; gap: calc(var(--u) * 2); }
+.pp-rules { position: relative; z-index: 2; flex: 0 0 28%; align-self: center; display: flex; flex-direction: column; gap: calc(var(--u) * 1.1);
+  background: var(--card); border: 4px solid var(--ink); border-radius: 22px; box-shadow: 0 6px 0 var(--ink); padding: calc(var(--u) * 1.6) calc(var(--u) * 1.8) calc(var(--u) * 1.9); }
+.pp-rules h2 { margin: 0; font-size: clamp(20px, calc(var(--u) * 2.4), 38px); font-weight: 900; letter-spacing: 0.04em; }
+.pp-intro { margin: 0; font-size: clamp(15px, calc(var(--u) * 1.45), 24px); line-height: 1.5; }
+.pp-intro b, .pp-get b { background: linear-gradient(transparent 55%, var(--yellow) 55%); padding: 0 2px; }
+.pp-balls { display: flex; gap: calc(var(--u) * 0.7); }
+.pp-balls i { width: calc(var(--u) * 2.2); height: calc(var(--u) * 2.2); border-radius: 50%; background: radial-gradient(circle at 35% 32%, #FFFFFF 0 30%, #FFE7C7 75%); border: 3px solid var(--ink); }
+.pp-list { list-style: none; margin: calc(var(--u) * 0.3) 0 0; padding: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 1); }
+.pp-list li { display: flex; align-items: center; gap: calc(var(--u) * 1.1); border: 3px solid var(--ink); border-radius: 16px; background: #FFFDF8; padding: calc(var(--u) * 0.7) calc(var(--u) * 1); }
+.pp-hit { flex: none; min-width: 4.6em; text-align: center; padding: 0.25em 0.5em; border-radius: 999px; border: 3px solid var(--ink); font-weight: 900; color: #FFFFFF; font-size: clamp(15px, calc(var(--u) * 1.5), 26px); white-space: nowrap; }
+.pp-hit small { font-size: 0.62em; margin-left: 0.15em; }
+.r1 .pp-hit { background: var(--teal); }
+.r2 .pp-hit { background: var(--purple); }
+.r3 .pp-hit { background: var(--red); }
+.pp-get { font-weight: 800; font-size: clamp(14px, calc(var(--u) * 1.4), 25px); line-height: 1.35; white-space: nowrap; }
+.pp-emo { font-size: 0.9em; }
+.pp-list li { transition: transform 0.25s, box-shadow 0.25s, background 0.25s; }
+.pp-list li.on { transform: scale(1.04); background: #FFF3C4; box-shadow: 0 0 0 4px var(--yellow), 0 6px 0 var(--ink); }
 .pp-scene svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.pp-note { position: absolute; right: 0.4em; top: 0.2em; margin: 0; font-size: clamp(11px, calc(var(--u) * 0.9), 15px); color: rgba(38,35,80,0.55); }
+.pp-note { position: absolute; right: 7.5%; bottom: 0.2em; margin: 0; font-size: clamp(11px, calc(var(--u) * 0.9), 15px); color: rgba(38,35,80,0.55); }
 @media (max-width: 900px) {
   body { overflow: auto; }
   .slide { height: auto; min-height: 100%; }
   .gb-board { flex: none; }
-  .gb-cards { grid-template-columns: 1fr 1fr; }
+  .gb-board { flex-direction: column; }
+  .pp-rules { flex: none; align-self: stretch; }
   .pp-scene { height: 260px; flex: none; }
   .lead, h1 { white-space: normal; }
 }
@@ -134,23 +154,19 @@ h1 .wave { display: block; width: min(600px, 44vw); height: 14px; margin-top: -2
     <div class="gb-lights" id="gbLights" aria-hidden="true"></div>
 
     <div class="pp-scene">
-      <svg id="ppScene" viewBox="30 24 1560 396" preserveAspectRatio="xMidYMax meet" role="img" aria-label="動畫示意：小精靈把乒乓球在桌上彈一下，球進到容器裡，容器撐住 5 秒就成功"></svg>
+      <svg id="ppScene" viewBox="30 -410 1560 830" preserveAspectRatio="xMidYMax meet" role="img" aria-label="動畫示意：桌上有 4 個大小不一的容器，小精靈把乒乓球在桌上彈一下，球進到容器裡，容器撐住 5 秒就成功，每人 4 顆球"></svg>
       <p class="pp-note">動畫為示意，容器與配件以現場為準</p>
     </div>
-    <div class="gb-cards">
-      <article class="gb-card c1">
-        <h2><span class="gb-num">1</span>先彈再進</h2>
-        <div class="gb-body"><p>站在桌子一端，球要先在<b>桌面彈一下</b>再進容器</p></div>
-      </article>
-      <article class="gb-card c2">
-        <h2><span class="gb-num">2</span>撐住 5 秒</h2>
-        <div class="gb-body"><p>球進去後，容器<b>5 秒不倒</b>就成功！</p></div>
-      </article>
-      <article class="gb-card c3">
-        <h2><span class="gb-num">3</span>換配件</h2>
-        <div class="gb-body"><p>進哪個容器，就拿<b>對應的薑餅屋配件</b> 🎁</p></div>
-      </article>
-    </div>
+    <aside class="pp-rules" aria-label="闖關規則">
+      <h2>闖關規則</h2>
+      <p class="pp-intro">每人有 <b>4 顆球</b>，總共有 <b>4 個容器</b></p>
+      <div class="pp-balls" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <ol class="pp-list">
+        <li class="r1"><span class="pp-hit">4 中 1</span><span class="pp-get">再玩一次 <span class="pp-emo">🔁</span></span></li>
+        <li class="r2"><span class="pp-hit">4 中 2</span><span class="pp-get">獲得 <b>1 個</b>配件 <span class="pp-emo">🎁</span></span></li>
+        <li class="r3"><span class="pp-hit">4 中 3<small>以上</small></span><span class="pp-get">獲得 <b>2 個</b>配件 <span class="pp-emo">🎁🎁</span></span></li>
+      </ol>
+    </aside>
   </section>
 
   <p class="lead">🎟 帶著<b>闖關券</b>來挑戰！瞄準、彈一下、進球，你們組的薑餅屋就靠你了！🎄</p>
@@ -211,35 +227,35 @@ h1 .wave { display: block; width: min(600px, 44vw); height: 14px; margin-top: -2
     return '<path d="' + d + 'Z" fill="' + fill + '"' + O3 + '/>';
   }
   // 5 個大小口徑不同的容器（x：中心；entry：杯口；rest：球停在裡面的位置）
+  // 4 個大小不一的容器：越遠、口越小越難，配件越多（kind：沿用的圖、ox：原圖中心）
   var CONT = [
-    { x: 820, entry: 204, rest: 272 },   // 圓魚缸
-    { x: 962, entry: 224, rest: 287 },   // 紙杯
-    { x: 1094, entry: 230, rest: 287 },  // 馬克杯
-    { x: 1228, entry: 176, rest: 287 },  // 玻璃罐
-    { x: 1380, entry: 258, rest: 288 }   // 碗
+    { kind: 4, ox: 1380, x: 860, entry: 258, rest: 288, n: 1 },   // 大碗
+    { kind: 2, ox: 1094, x: 1040, entry: 230, rest: 287, n: 2 },  // 馬克杯
+    { kind: 1, ox: 962, x: 1210, entry: 224, rest: 287, n: 3 },   // 紙杯
+    { kind: 0, ox: 820, x: 1385, entry: 204, rest: 272, n: 4 }    // 小口魚缸
   ];
   function container(i) {
-    var c = CONT[i], x = c.x, s = '';
-    if (i === 0) {
+    var c = CONT[i], k = c.kind, s = '';
+    if (k === 0) {
       s += '<clipPath id="ppBowlClip"><circle cx="820" cy="252" r="50"/></clipPath>';
       s += '<circle cx="820" cy="252" r="50" fill="rgba(207,234,251,0.5)"/>';
       s += '<rect x="760" y="256" width="120" height="60" fill="#7FC4F0" opacity="0.55" clip-path="url(#ppBowlClip)"/>';
       s += '<path d="M796.3 208 A50 50 0 1 0 843.7 208"' + O + 'fill="none"/>';
       s += '<ellipse cx="820" cy="208" rx="24" ry="6" fill="none"' + O3 + '/>';
       s += '<path d="M788 232 Q784 248 790 264" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.9"/>';
-    } else if (i === 1) {
+    } else if (k === 1) {
       s += '<clipPath id="ppCupClip"><path d="M934 226 L990 226 L982 300 L942 300 Z"/></clipPath>';
       s += '<path d="M934 226 L990 226 L982 300 L942 300 Z" fill="#FFFFFF"/>';
       s += '<g clip-path="url(#ppCupClip)"><rect x="920" y="244" width="90" height="10" fill="#E8453C"/><rect x="920" y="266" width="90" height="10" fill="#E8453C"/></g>';
       s += '<path d="M934 226 L990 226 L982 300 L942 300 Z" fill="none"' + O + '/>';
       s += '<ellipse cx="962" cy="226" rx="28" ry="5.5" fill="#F3EEE8"' + O3 + '/>';
-    } else if (i === 2) {
+    } else if (k === 2) {
       s += '<path d="M1128 250 Q1154 250 1154 268 Q1154 288 1128 286" fill="none" stroke="' + INK + '" stroke-width="15" stroke-linecap="round"/>';
       s += '<path d="M1128 250 Q1154 250 1154 268 Q1154 288 1128 286" fill="none" stroke="#5BBFA0" stroke-width="6" stroke-linecap="round"/>';
       s += '<rect x="1059" y="232" width="70" height="68" rx="10" fill="#5BBFA0"' + O + '/>';
       s += '<ellipse cx="1094" cy="232" rx="35" ry="7" fill="#3E8F77"' + O3 + '/>';
       s += '<g stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"><path d="M1094 252 V280 M1082 259 L1106 273 M1082 273 L1106 259"/></g>';
-    } else if (i === 3) {
+    } else if (k === 3) {
       s += '<rect x="1202" y="176" width="52" height="124" rx="12" fill="rgba(207,234,251,0.5)"' + O + '/>';
       s += '<rect x="1202" y="196" width="52" height="11" fill="#E8453C"' + O3 + '/>';
       s += '<ellipse cx="1228" cy="176" rx="26" ry="5.5" fill="none"' + O3 + '/>';
@@ -249,7 +265,7 @@ h1 .wave { display: block; width: min(600px, 44vw); height: 14px; margin-top: -2
       s += '<ellipse cx="1380" cy="260" rx="62" ry="9" fill="#6E5DD0"' + O3 + '/>';
       [[1350, 280], [1380, 286], [1410, 280]].forEach(function (p) { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="#FFFFFF"/>'; });
     }
-    return '<g id="ppC' + i + '">' + s + '</g>';
+    return '<g id="ppC' + i + '"><g transform="translate(' + (c.x - c.ox) + ' 0)">' + s + '</g></g>';
   }
   // 每個容器上方的配件小圖（示意）
   function icon(i) {
@@ -260,11 +276,41 @@ h1 .wave { display: block; width: min(600px, 44vw); height: 14px; margin-top: -2
     return '<path d="M6 18 V-6 A8 8 0 0 0 -10 -6" fill="none" stroke="' + INK + '" stroke-width="12" stroke-linecap="round"/><path d="M6 18 V-6 A8 8 0 0 0 -10 -6" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/><path d="M6 18 V-6 A8 8 0 0 0 -10 -6" fill="none" stroke="#E8453C" stroke-width="6" stroke-dasharray="5 5"/>';
   }
   var BADGE_Y = 98;
+  var GIFT = ['#E8453C', '#5BBFA0', '#8E7CF0', '#F9C94E'];
+  function gift(x, y, col) {
+    return '<g transform="translate(' + x + ' ' + y + ')"><rect x="-13" y="-8" width="26" height="22" rx="3" fill="' + col + '"' + O3 + '/>' +
+      '<rect x="-15" y="-15" width="30" height="9" rx="3" fill="' + col + '"' + O3 + '/>' +
+      '<path d="M0 -15 V14" stroke="#FFFDF8" stroke-width="5"/><path d="M0 -15 Q-12 -27 -9 -16 Z M0 -15 Q12 -27 9 -16 Z" fill="#F9C94E"' + O3 + '/></g>';
+  }
+  // 配件數量牌：n 個小禮物 ＋ 「配件 ×n」
+  function badge(n) {   // 容器號碼牌
+    return '<circle r="30" fill="#F9C94E" stroke="' + INK + '" stroke-width="4"/>' +
+      '<text y="11" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-weight="900" font-size="32" fill="' + INK + '">' + n + '</text>';
+  }
   var s = '';
   // 地板、長桌
-  s += '<rect x="-400" y="406" width="2400" height="60" fill="#F8D9BE"/>';
+  s += '<rect x="-1200" y="406" width="5000" height="80" fill="#F8D9BE"/>';
   s += '<rect x="262" y="320" width="22" height="88" rx="4" fill="#A8662F"' + O + '/><rect x="1496" y="320" width="22" height="88" rx="4" fill="#A8662F"' + O + '/>';
   s += '<rect x="230" y="' + TOP + '" width="1320" height="24" rx="6" fill="#C98A4B"' + O + '/>';
+  // 計分板：掛在上方，顯示這一輪 4 顆球的結果
+  var SB = { x: 800, y: -372, w: 900, h: 340 }, SLOT_DX = 190, SLOT_Y = -216, SL = 1.3;
+  s += '<path d="M' + (SB.x - 250) + ' -440 V' + SB.y + ' M' + (SB.x + 250) + ' -440 V' + SB.y + '" stroke="#3B7A4E" stroke-width="5" stroke-linecap="round"/>';
+  s += '<rect x="' + (SB.x - SB.w / 2) + '" y="' + SB.y + '" width="' + SB.w + '" height="' + SB.h + '" rx="34" fill="#FFFDF8" stroke="' + INK + '" stroke-width="6"/>';
+  s += '<rect x="' + (SB.x - SB.w / 2 + 14) + '" y="' + (SB.y + 14) + '" width="' + (SB.w - 28) + '" height="' + (SB.h - 28) + '" rx="24" fill="none" stroke="#E8453C" stroke-width="4" stroke-dasharray="14 10"/>';
+  s += pstar(SB.x - 250, SB.y, 26, '#F9C94E') + pstar(SB.x + 250, SB.y, 26, '#F9C94E');
+  s += '<text id="ppRound" x="' + SB.x + '" y="' + (SB.y + 74) + '" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-weight="900" font-size="42" fill="' + INK + '">每人 4 顆球</text>';
+  for (var q = 0; q < 4; q++) {
+    var sx = SB.x + (q - 1.5) * SLOT_DX;
+    s += '<g id="ppSlot' + q + '" transform="translate(' + sx + ' ' + SLOT_Y + ') scale(' + SL + ')">' +
+      '<circle class="sl-empty" r="36" fill="none" stroke="rgba(38,35,80,0.35)" stroke-width="4" stroke-dasharray="6 7"/>' +
+      '<g class="sl-hit" opacity="0"><circle r="36" fill="#FFFFFF"' + O + '/><path d="M-14 -12 Q-8 -18 0 -18" fill="none" stroke="#C9DDF0" stroke-width="4" stroke-linecap="round"/>' +
+        '<circle cx="26" cy="24" r="17" fill="#5BBFA0" stroke="' + INK + '" stroke-width="4"/><path d="M18 24 L24 30 L34 18" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>' +
+      '<g class="sl-miss" opacity="0"><circle r="36" fill="#E9E4DC" stroke="rgba(38,35,80,0.45)" stroke-width="4"/>' +
+        '<circle cx="26" cy="24" r="17" fill="#E8453C" stroke="' + INK + '" stroke-width="4"/><path d="M20 18 L32 30 M32 18 L20 30" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/></g>' +
+      '<text y="72" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-weight="800" font-size="22" fill="rgba(38,35,80,0.6)">第 ' + (q + 1) + ' 球</text></g>';
+  }
+  s += '<g id="ppResult" opacity="0"><rect id="ppResBg" x="' + (SB.x - 350) + '" y="' + (SB.y + SB.h - 40) + '" width="700" height="80" rx="40" fill="#E8453C" stroke="' + INK + '" stroke-width="5"/>' +
+    '<text id="ppResTxt" x="' + SB.x + '" y="' + (SB.y + SB.h + 14) + '" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-weight="900" font-size="40" fill="#FFFFFF"></text></g>';
   // 桌邊的聖誕彩帶
   s += '<path d="M240 326 q30 18 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" fill="none" stroke="#3FA36B" stroke-width="6" stroke-linecap="round"/>';
   for (var k = 0; k < 22; k++) s += '<circle cx="' + (270 + k * 60) + '" cy="335" r="5" fill="' + ['#E8453C', '#F9C94E', '#8E7CF0'][k % 3] + '"' + ' stroke="' + INK + '" stroke-width="2"/>';
@@ -273,13 +319,13 @@ h1 .wave { display: block; width: min(600px, 44vw); height: 14px; margin-top: -2
   // 配件小圖示
   CONT.forEach(function (c, i) {
     s += '<path d="M' + c.x + ' ' + (BADGE_Y + 36) + ' V' + (c.entry - 14) + '" stroke="rgba(38,35,80,0.3)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>';
-    s += '<g id="ppB' + i + '" transform="translate(' + c.x + ' ' + BADGE_Y + ')"><g class="ppBin"><circle r="34" fill="#FFFDF8" stroke="' + INK + '" stroke-width="4" stroke-dasharray="6 6"/>' + icon(i) + '</g></g>';
+    s += '<g id="ppB' + i + '" transform="translate(' + c.x + ' ' + BADGE_Y + ')"><g class="ppBin">' + badge(c.n) + '</g></g>';
   });
   // 落點小煙、球影、球
   s += '<ellipse id="ppPuff" cx="0" cy="' + (TOP - 2) + '" rx="18" ry="5" fill="#FFFFFF" stroke="' + INK + '" stroke-width="2.5" opacity="0"/>';
   s += '<ellipse id="ppShadow" cx="0" cy="' + (TOP + 1) + '" rx="10" ry="3" fill="rgba(38,35,80,0.25)"/>';
   s += '<g id="ppBall"><circle r="' + BR + '" fill="#FFFFFF"' + O3 + '/><path d="M-5 -4 Q-2 -7 2 -7" fill="none" stroke="#C9DDF0" stroke-width="2.5" stroke-linecap="round"/></g>';
-  for (var i = 0; i < 5; i++) s += container(i);
+  for (var i = 0; i < CONT.length; i++) s += container(i);
   // 小精靈（戴聖誕帽、圍巾）
   s += '<g id="ppKid">';
   s += '<ellipse cx="110" cy="408" rx="52" ry="6" fill="rgba(38,35,80,0.15)"/>';
@@ -315,7 +361,18 @@ h1 .wave { display: block; width: min(600px, 44vw); height: 14px; margin-top: -2
   var bubble = $('ppBubble'), say = $('ppSay'), cnt = $('ppCount'), ring = $('ppRing'), num = $('ppNum');
   var win = $('ppWin'), winTxt = $('ppWinTxt'), conf = $('ppConfetti');
   var SHOULDER = [140, 312], ARM = 46;
-  var SEQ = [0, -1, 3, 1, 4, -1, 2], MISS_AIM = [2, 3];
+  // 三輪示範：4 中 3、4 中 2、4 中 1（-1 代表沒進）
+  var SEQ = [0, -1, 2, 1, 1, -1, 3, -1, -1, 0, -1, -1], MISS_AIM = [2, 3], RESULT_HOLD = 3.2;
+  var ruleRows = document.querySelectorAll('.pp-list li');
+  function roundOf(i) { return Math.floor(i / 4); }
+  function hitsIn(r) { var n = 0; for (var k = r * 4; k < r * 4 + 4; k++) if (SEQ[k] >= 0) n++; return n; }
+  function resultOf(n) { return n >= 3 ? ['4 中 ' + n + '：獲得 2 個配件！', 2, '#E8453C'] : n === 2 ? ['4 中 2：獲得 1 個配件！', 1, '#8E7CF0'] : n === 1 ? ['4 中 1：再玩一次！', 0, '#5BBFA0'] : ['再接再厲！', -1, '#A8A2B8']; }
+  function setSlot(q, st) {
+    var g = $('ppSlot' + q);
+    g.querySelector('.sl-empty').style.opacity = st === '' ? 1 : 0;
+    g.querySelector('.sl-hit').style.opacity = st === 'hit' ? 1 : 0;
+    g.querySelector('.sl-miss').style.opacity = st === 'miss' ? 1 : 0;
+  }
   var si = 0, missN = 0, t0 = null, bits = [], lastWin = false;
   function ease(u) { return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; }
   function clamp(u) { return Math.max(0, Math.min(1, u)); }
@@ -350,15 +407,29 @@ h1 .wave { display: block; width: min(600px, 44vw); height: 14px; margin-top: -2
     var t = (now - t0) / 1000;
     var tgt = SEQ[si], miss = tgt < 0;
     var aim = miss ? MISS_AIM[missN % MISS_AIM.length] : tgt;
-    var total = miss ? 4.4 : 7.6;
+    var total = (miss ? 4.4 : 7.6) + (si % 4 === 3 ? RESULT_HOLD : 0);
     if (t > total) {
       if (miss) missN++;
       si = (si + 1) % SEQ.length; t0 = now; t = 0;
       tgt = SEQ[si]; miss = tgt < 0; aim = miss ? MISS_AIM[missN % MISS_AIM.length] : tgt;
       conf.innerHTML = ''; bits = []; lastWin = false;
-      for (var j = 0; j < 5; j++) { $('ppC' + j).removeAttribute('transform'); $('ppB' + j).querySelector('.ppBin').removeAttribute('transform'); }
+      for (var j = 0; j < CONT.length; j++) { $('ppC' + j).removeAttribute('transform'); $('ppB' + j).querySelector('.ppBin').removeAttribute('transform'); }
     }
     var c = CONT[aim];
+    var base = miss ? 4.4 : 7.6, showRes = si % 4 === 3 && t > base;
+    // 計分板：前面的球照結果顯示，這一球進了（撐住 5 秒）或沒進才標上
+    var ball0 = si - si % 4;
+    for (var q = 0; q < 4; q++) {
+      var k = ball0 + q, st = '';
+      if (k < si) st = SEQ[k] >= 0 ? 'hit' : 'miss';
+      else if (k === si) st = miss ? (t >= 2.2 ? 'miss' : '') : (t >= 5.1 ? 'hit' : '');
+      setSlot(q, st);
+    }
+    $('ppRound').textContent = '第 ' + (roundOf(si) + 1) + ' 位挑戰者・每人 4 顆球';
+    var res = resultOf(hitsIn(roundOf(si)));
+    show($('ppResult'), showRes);
+    if (showRes) { $('ppResTxt').textContent = res[0]; $('ppResBg').setAttribute('fill', res[2]); }
+    for (var rr = 0; rr < ruleRows.length; rr++) ruleRows[rr].classList.toggle('on', showRes && rr === res[1]);
     // 手臂：舉起 → 往後拉 → 出手 → 放下
     var deg;
     if (t < 0.45) deg = -40 - 80 * ease(t / 0.45);
@@ -393,7 +464,7 @@ h1 .wave { display: block; width: min(600px, 44vw); height: 14px; margin-top: -2
     // 倒數、成功
     var counting = !miss && t >= 2.1 && t < 5.1;
     show(cnt, counting);
-    for (var b = 0; b < 5; b++) show($('ppB' + b), !(counting && b === aim));
+    for (var b = 0; b < CONT.length; b++) show($('ppB' + b), !(counting && b === aim));
     if (counting) {
       var el = t - 2.1;
       cnt.setAttribute('transform', 'translate(' + c.x + ' ' + BADGE_Y + ')');
@@ -407,17 +478,17 @@ h1 .wave { display: block; width: min(600px, 44vw); height: 14px; margin-top: -2
       var pu = clamp((t - 5.1) / 0.35);
       var sc = 1 + 0.45 * Math.sin(pu * Math.PI / 2) - (pu >= 1 ? 0.1 * Math.min(1, (t - 5.45) * 3) : 0);
       $('ppB' + aim).querySelector('.ppBin').setAttribute('transform', 'scale(' + sc.toFixed(3) + ')');
-      win.setAttribute('transform', 'translate(' + c.x + ' ' + (BADGE_Y - 52 - 6 * Math.sin(t * 6)) + ')');
-      winTxt.textContent = '成功！';
+      win.setAttribute('transform', 'translate(' + c.x + ' ' + (BADGE_Y - 74 - 6 * Math.sin(t * 6)) + ')');
+      winTxt.textContent = '進了！';
     }
     // 小精靈表情與台詞
     var jump = winning && t < 6.6 ? -Math.abs(Math.sin((t - 5.1) * 7)) * 16 : 0;
     kid.setAttribute('transform', 'translate(0 ' + jump.toFixed(1) + ')');
     if (t < 0.6) { talk('看我的～'); face(false, false); }
     else if (t < 1.9) { talk(''); face(false, false); }
-    else if (miss) { talk(t > 2.2 ? '差一點！再來～' : ''); face(false, t > 2.2); }
+    else if (miss) { talk(showRes ? (res[1] > 0 ? '拿配件囉！' : '再來一次！') : t > 2.2 ? '差一點！再來～' : ''); face(showRes, !showRes && t > 2.2); }
     else if (t < 5.1) { talk('撐住！別倒～'); face(false, false); }
-    else { talk('耶！拿到配件！'); face(true, false); }
+    else { talk(showRes ? (res[1] > 0 ? '拿配件囉！' : res[1] === 0 ? '再來一次！' : '下次加油～') : '耶！進了！'); face(true, false); }
     // 彩紙
     bits.forEach(function (p) {
       p.vy += 900 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += 400 * dt;
