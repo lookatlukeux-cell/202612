@@ -97,17 +97,19 @@ h1 .wave { display: block; width: min(600px, 44vw); height: 14px; margin-top: -2
 /* 動態示意：長桌、容器、彈跳的乒乓球 */
 .pp-scene { position: relative; flex: 1; min-height: 0; }
 .gb-board { flex-direction: row; align-items: stretch; gap: calc(var(--u) * 2); }
-.pp-rules { position: relative; z-index: 2; flex: 0 0 28%; align-self: center; display: flex; flex-direction: column; gap: calc(var(--u) * 1.1);
-  background: var(--card); border: 4px solid var(--ink); border-radius: 22px; box-shadow: 0 6px 0 var(--ink); padding: calc(var(--u) * 1.6) calc(var(--u) * 1.8) calc(var(--u) * 1.9); }
+.pp-rules { position: relative; z-index: 2; flex: 0 0 28%; align-self: center; display: flex; flex-direction: column; gap: calc(var(--u) * 0.8);
+  background: var(--card); border: 4px solid var(--ink); border-radius: 22px; box-shadow: 0 6px 0 var(--ink); padding: calc(var(--u) * 1.1) calc(var(--u) * 1.8) calc(var(--u) * 1.5); }
 .pp-rules h2 { margin: 0; font-size: clamp(20px, calc(var(--u) * 2.4), 38px); font-weight: 900; letter-spacing: 0.04em; }
-.pp-intro { margin: 0; font-size: clamp(15px, calc(var(--u) * 1.45), 24px); line-height: 1.5; }
+.pp-intro { margin: calc(var(--u) * 0.15) 0 0; font-size: clamp(15px, calc(var(--u) * 1.45), 24px); line-height: 1.5; }
 .pp-intro b, .pp-get b { background: linear-gradient(transparent 55%, var(--yellow) 55%); padding: 0 2px; }
-.pp-balls { display: flex; gap: calc(var(--u) * 0.7); }
-.pp-balls i { width: calc(var(--u) * 2.2); height: calc(var(--u) * 2.2); border-radius: 50%; background: radial-gradient(circle at 35% 32%, #FFFFFF 0 30%, #FFE7C7 75%); border: 3px solid var(--ink); }
-.pp-list { list-style: none; margin: calc(var(--u) * 0.3) 0 0; padding: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 1); }
-.pp-list li { display: flex; align-items: center; gap: calc(var(--u) * 1.1); border: 3px solid var(--ink); border-radius: 16px; background: #FFFDF8; padding: calc(var(--u) * 0.7) calc(var(--u) * 1); }
+/* 規則重點：30 秒無限丟 */
+.pp-time { display: flex; align-items: center; justify-content: center; gap: 0.35em; margin: 0; padding: 0.16em 0.5em;
+  background: var(--yellow); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 4px 0 var(--ink);
+  font-size: clamp(19px, calc(var(--u) * 2.2), 38px); font-weight: 900; letter-spacing: 0.03em; line-height: 1.25; white-space: nowrap; }
+.pp-time svg { flex: none; width: 1.3em; height: 1.48em; }
+.pp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 0.75); }
+.pp-list li { display: flex; align-items: center; gap: calc(var(--u) * 1.1); border: 3px solid var(--ink); border-radius: 16px; background: #FFFDF8; padding: calc(var(--u) * 0.5) calc(var(--u) * 1); }
 .pp-hit { flex: none; min-width: 4.6em; text-align: center; padding: 0.25em 0.5em; border-radius: 999px; border: 3px solid var(--ink); font-weight: 900; color: #FFFFFF; font-size: clamp(15px, calc(var(--u) * 1.5), 26px); white-space: nowrap; }
-.pp-hit small { font-size: 0.62em; margin-left: 0.15em; }
 .r1 .pp-hit { background: var(--teal); }
 .r2 .pp-hit { background: var(--purple); }
 .r3 .pp-hit { background: var(--red); }
@@ -154,17 +156,17 @@ h1 .wave { display: block; width: min(600px, 44vw); height: 14px; margin-top: -2
     <div class="gb-lights" id="gbLights" aria-hidden="true"></div>
 
     <div class="pp-scene">
-      <svg id="ppScene" viewBox="30 -410 1560 830" preserveAspectRatio="xMidYMax meet" role="img" aria-label="動畫示意：桌上有 4 個大小不一的容器，小精靈把乒乓球在桌上彈一下，球進到容器裡，容器撐住 5 秒就成功，每人 4 顆球"></svg>
-      <p class="pp-note">動畫為示意，容器與配件以現場為準</p>
+      <svg id="ppScene" viewBox="30 -410 1560 830" preserveAspectRatio="xMidYMax meet" role="img" aria-label="動畫示意：小精靈在 30 秒內不限次數丟球，讓乒乓球在桌上彈一下、彈進 4 個大小不一的容器，時間到看投進幾個"></svg>
+      <p class="pp-note">動畫為示意，計時加快播放；容器與配件以現場為準</p>
     </div>
     <aside class="pp-rules" aria-label="闖關規則">
       <h2>闖關規則</h2>
-      <p class="pp-intro">每人有 <b>4 顆球</b>，總共有 <b>4 個容器</b></p>
-      <div class="pp-balls" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p class="pp-time"><svg viewBox="0 0 44 50" aria-hidden="true"><rect x="17" y="2" width="10" height="9" rx="2.5" fill="#E8453C" stroke="#262350" stroke-width="3"/><path d="M35 12 L39 8" stroke="#262350" stroke-width="5" stroke-linecap="round"/><circle cx="22" cy="29" r="18" fill="#FFFDF8" stroke="#262350" stroke-width="4"/><path d="M22 29 V18 A11 11 0 0 1 33 29 Z" fill="#E8453C"/><path d="M22 18 V29 H30" fill="none" stroke="#262350" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>30 秒無限丟</span></p>
+      <p class="pp-intro">總共有 <b>4 個容器</b>，看投進幾個</p>
       <ol class="pp-list">
-        <li class="r1"><span class="pp-hit">4 中 1</span><span class="pp-get">再玩一次 <span class="pp-emo">🔁</span></span></li>
-        <li class="r2"><span class="pp-hit">4 中 2</span><span class="pp-get">獲得 <b>1 個</b>配件 <span class="pp-emo">🎁</span></span></li>
-        <li class="r3"><span class="pp-hit">4 中 3<small>以上</small></span><span class="pp-get">獲得 <b>2 個</b>配件 <span class="pp-emo">🎁🎁</span></span></li>
+        <li class="r1"><span class="pp-hit">4 中 2</span><span class="pp-get">再玩一次 <span class="pp-emo">🔁</span></span></li>
+        <li class="r2"><span class="pp-hit">4 中 3</span><span class="pp-get">獲得 <b>1 個</b>配件 <span class="pp-emo">🎁</span></span></li>
+        <li class="r3"><span class="pp-hit">4 中 4</span><span class="pp-get">獲得 <b>2 個</b>配件 <span class="pp-emo">🎁🎁</span></span></li>
       </ol>
     </aside>
   </section>
@@ -216,6 +218,7 @@ h1 .wave { display: block; width: min(600px, 44vw); height: 14px; margin-top: -2
   // ---------- 動態示意：可愛的聖誕小精靈把乒乓球彈進容器
   var scene = document.getElementById('ppScene');
   var TOP = 300, BR = 13;
+  var FONT = 'Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif';
   var O = ' stroke="' + INK + '" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" ';
   var O3 = ' stroke="' + INK + '" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" ';
   function pstar(cx, cy, r, fill) {
@@ -226,13 +229,12 @@ h1 .wave { display: block; width: min(600px, 44vw); height: 14px; margin-top: -2
     }
     return '<path d="' + d + 'Z" fill="' + fill + '"' + O3 + '/>';
   }
-  // 5 個大小口徑不同的容器（x：中心；entry：杯口；rest：球停在裡面的位置）
-  // 4 個大小不一的容器：越遠、口越小越難，配件越多（kind：沿用的圖、ox：原圖中心）
+  // 4 個大小不一的容器（x：中心；entry：杯口；rest：球停在裡面的位置；mouth：杯口半寬；kind：沿用的圖、ox：原圖中心）
   var CONT = [
-    { kind: 4, ox: 1380, x: 860, entry: 258, rest: 288, n: 1 },   // 大碗
-    { kind: 2, ox: 1094, x: 1040, entry: 230, rest: 287, n: 2 },  // 馬克杯
-    { kind: 1, ox: 962, x: 1210, entry: 224, rest: 287, n: 3 },   // 紙杯
-    { kind: 0, ox: 820, x: 1385, entry: 204, rest: 272, n: 4 }    // 小口魚缸
+    { kind: 4, ox: 1380, x: 860, entry: 258, rest: 288, mouth: 62, n: 1 },   // 大碗
+    { kind: 2, ox: 1094, x: 1040, entry: 230, rest: 287, mouth: 35, n: 2 },  // 馬克杯
+    { kind: 1, ox: 962, x: 1210, entry: 224, rest: 287, mouth: 28, n: 3 },   // 紙杯
+    { kind: 0, ox: 820, x: 1385, entry: 204, rest: 272, mouth: 24, n: 4 }    // 小口魚缸
   ];
   function container(i) {
     var c = CONT[i], k = c.kind, s = '';
@@ -282,32 +284,36 @@ h1 .wave { display: block; width: min(600px, 44vw); height: 14px; margin-top: -2
       '<rect x="-15" y="-15" width="30" height="9" rx="3" fill="' + col + '"' + O3 + '/>' +
       '<path d="M0 -15 V14" stroke="#FFFDF8" stroke-width="5"/><path d="M0 -15 Q-12 -27 -9 -16 Z M0 -15 Q12 -27 9 -16 Z" fill="#F9C94E"' + O3 + '/></g>';
   }
-  // 配件數量牌：n 個小禮物 ＋ 「配件 ×n」
-  function badge(n) {   // 容器號碼牌
-    return '<circle r="30" fill="#F9C94E" stroke="' + INK + '" stroke-width="4"/>' +
-      '<text y="11" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-weight="900" font-size="32" fill="' + INK + '">' + n + '</text>';
+  function badge(n) {   // 容器號碼牌：還沒進是號碼，投進後變成打勾
+    return '<g class="bd-no"><circle r="30" fill="#F9C94E" stroke="' + INK + '" stroke-width="4"/>' +
+      '<text y="11" text-anchor="middle" font-family="' + FONT + '" font-weight="900" font-size="32" fill="' + INK + '">' + n + '</text></g>' +
+      '<g class="bd-ok" opacity="0"><circle r="30" fill="#5BBFA0" stroke="' + INK + '" stroke-width="4"/><path d="M-13 1 L-4 11 L14 -9" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>';
   }
   var s = '';
   // 地板、長桌
   s += '<rect x="-1200" y="406" width="5000" height="80" fill="#F8D9BE"/>';
   s += '<rect x="262" y="320" width="22" height="88" rx="4" fill="#A8662F"' + O + '/><rect x="1496" y="320" width="22" height="88" rx="4" fill="#A8662F"' + O + '/>';
   s += '<rect x="230" y="' + TOP + '" width="1320" height="24" rx="6" fill="#C98A4B"' + O + '/>';
-  // 計分板：掛在上方，顯示這一輪 4 顆球的結果
-  var SB = { x: 800, y: -372, w: 900, h: 340 }, SLOT_DX = 190, SLOT_Y = -216, SL = 1.3;
+  // 計分板：左邊 30 秒倒數，右邊 4 個容器進了沒
+  var SB = { x: 800, y: -372, w: 900, h: 340 }, SLOT_X = 922, SLOT_DX = 142, SLOT_Y = -206, SL = 1.3;
   s += '<path d="M' + (SB.x - 250) + ' -440 V' + SB.y + ' M' + (SB.x + 250) + ' -440 V' + SB.y + '" stroke="#3B7A4E" stroke-width="5" stroke-linecap="round"/>';
   s += '<rect x="' + (SB.x - SB.w / 2) + '" y="' + SB.y + '" width="' + SB.w + '" height="' + SB.h + '" rx="34" fill="#FFFDF8" stroke="' + INK + '" stroke-width="6"/>';
   s += '<rect x="' + (SB.x - SB.w / 2 + 14) + '" y="' + (SB.y + 14) + '" width="' + (SB.w - 28) + '" height="' + (SB.h - 28) + '" rx="24" fill="none" stroke="#E8453C" stroke-width="4" stroke-dasharray="14 10"/>';
   s += pstar(SB.x - 250, SB.y, 26, '#F9C94E') + pstar(SB.x + 250, SB.y, 26, '#F9C94E');
-  s += '<text id="ppRound" x="' + SB.x + '" y="' + (SB.y + 74) + '" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-weight="900" font-size="42" fill="' + INK + '">每人 4 顆球</text>';
+  s += '<g transform="translate(506 -196)"><g id="ppTimer">' +
+    '<rect x="-15" y="-125" width="30" height="24" rx="6" fill="#E8453C"' + O + '/><path d="M70 -78 L84 -92" stroke="' + INK + '" stroke-width="13" stroke-linecap="round"/>' +
+    '<circle r="100" fill="#FFFFFF" stroke="' + INK + '" stroke-width="7"/><circle r="80" fill="none" stroke="#F1E4D3" stroke-width="15"/>' +
+    '<circle id="ppRing" r="80" fill="none" stroke="#F9C94E" stroke-width="15" transform="rotate(-90)" stroke-dasharray="502.65" stroke-dashoffset="0"/>' +
+    '<text id="ppNum" y="20" text-anchor="middle" font-family="' + FONT + '" font-weight="900" font-size="78" fill="' + INK + '">30</text>' +
+    '<text y="50" text-anchor="middle" font-family="' + FONT + '" font-weight="800" font-size="24" fill="' + INK + '">秒</text></g></g>';
+  s += '<text id="ppRound" x="' + SLOT_X + '" y="' + (SB.y + 76) + '" text-anchor="middle" font-family="' + FONT + '" font-weight="900" font-size="40" fill="' + INK + '"></text>';
   for (var q = 0; q < 4; q++) {
-    var sx = SB.x + (q - 1.5) * SLOT_DX;
-    s += '<g id="ppSlot' + q + '" transform="translate(' + sx + ' ' + SLOT_Y + ') scale(' + SL + ')">' +
-      '<circle class="sl-empty" r="36" fill="none" stroke="rgba(38,35,80,0.35)" stroke-width="4" stroke-dasharray="6 7"/>' +
+    s += '<g id="ppSlot' + q + '" transform="translate(' + (SLOT_X + (q - 1.5) * SLOT_DX) + ' ' + SLOT_Y + ') scale(' + SL + ')">' +
+      '<g class="sl-empty"><circle r="36" fill="none" stroke="rgba(38,35,80,0.35)" stroke-width="4" stroke-dasharray="6 7"/>' +
+        '<text y="12" text-anchor="middle" font-family="' + FONT + '" font-weight="900" font-size="34" fill="rgba(38,35,80,0.38)">' + (q + 1) + '</text></g>' +
       '<g class="sl-hit" opacity="0"><circle r="36" fill="#FFFFFF"' + O + '/><path d="M-14 -12 Q-8 -18 0 -18" fill="none" stroke="#C9DDF0" stroke-width="4" stroke-linecap="round"/>' +
         '<circle cx="26" cy="24" r="17" fill="#5BBFA0" stroke="' + INK + '" stroke-width="4"/><path d="M18 24 L24 30 L34 18" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>' +
-      '<g class="sl-miss" opacity="0"><circle r="36" fill="#E9E4DC" stroke="rgba(38,35,80,0.45)" stroke-width="4"/>' +
-        '<circle cx="26" cy="24" r="17" fill="#E8453C" stroke="' + INK + '" stroke-width="4"/><path d="M20 18 L32 30 M32 18 L20 30" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/></g>' +
-      '<text y="72" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-weight="800" font-size="22" fill="rgba(38,35,80,0.6)">第 ' + (q + 1) + ' 球</text></g>';
+      '<text y="70" text-anchor="middle" font-family="' + FONT + '" font-weight="800" font-size="22" fill="rgba(38,35,80,0.65)">容器 ' + (q + 1) + '</text></g>';
   }
   s += '<g id="ppResult" opacity="0"><rect id="ppResBg" x="' + (SB.x - 350) + '" y="' + (SB.y + SB.h - 40) + '" width="700" height="80" rx="40" fill="#E8453C" stroke="' + INK + '" stroke-width="5"/>' +
     '<text id="ppResTxt" x="' + SB.x + '" y="' + (SB.y + SB.h + 14) + '" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-weight="900" font-size="40" fill="#FFFFFF"></text></g>';
@@ -321,11 +327,20 @@ h1 .wave { display: block; width: min(600px, 44vw); height: 14px; margin-top: -2
     s += '<path d="M' + c.x + ' ' + (BADGE_Y + 36) + ' V' + (c.entry - 14) + '" stroke="rgba(38,35,80,0.3)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>';
     s += '<g id="ppB' + i + '" transform="translate(' + c.x + ' ' + BADGE_Y + ')"><g class="ppBin">' + badge(c.n) + '</g></g>';
   });
-  // 落點小煙、球影、球
-  s += '<ellipse id="ppPuff" cx="0" cy="' + (TOP - 2) + '" rx="18" ry="5" fill="#FFFFFF" stroke="' + INK + '" stroke-width="2.5" opacity="0"/>';
-  s += '<ellipse id="ppShadow" cx="0" cy="' + (TOP + 1) + '" rx="10" ry="3" fill="rgba(38,35,80,0.25)"/>';
-  s += '<g id="ppBall"><circle r="' + BR + '" fill="#FFFFFF"' + O3 + '/><path d="M-5 -4 Q-2 -7 2 -7" fill="none" stroke="#C9DDF0" stroke-width="2.5" stroke-linecap="round"/></g>';
+  // 落點小煙、球影、球（後層：在容器後面，才能掉進去）
+  function ballShape(id) { return '<g id="' + id + '" opacity="0"><circle r="' + BR + '" fill="#FFFFFF"' + O3 + '/><path d="M-5 -4 Q-2 -7 2 -7" fill="none" stroke="#C9DDF0" stroke-width="2.5" stroke-linecap="round"/></g>'; }
+  var BALLS = 8;
+  for (var b0 = 0; b0 < BALLS; b0++) {
+    s += '<ellipse id="ppPuff' + b0 + '" rx="18" ry="5" fill="#FFFFFF" stroke="' + INK + '" stroke-width="2.5" opacity="0"/>' +
+      '<ellipse id="ppShade' + b0 + '" rx="10" ry="3" fill="rgba(38,35,80,0.25)" opacity="0"/>';
+  }
+  for (b0 = 0; b0 < BALLS; b0++) s += ballShape('ppBack' + b0);
   for (var i = 0; i < CONT.length; i++) s += container(i);
+  // 滿滿一桶球：30 秒內無限丟
+  s += '<ellipse cx="220" cy="409" rx="50" ry="5" fill="rgba(38,35,80,0.15)"/>';
+  [[186, 350], [254, 350], [203, 337], [237, 337], [220, 349], [220, 326]].forEach(function (p) { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="13" fill="#FFFFFF"' + O3 + '/>'; });
+  s += '<path d="M174 356 H266 L257 406 H183 Z" fill="#8E7CF0"' + O + '/><path d="M170 356 H270" stroke="' + INK + '" stroke-width="15" stroke-linecap="round"/><path d="M170 356 H270" stroke="#B9ADF7" stroke-width="6" stroke-linecap="round"/>';
+  s += '<path d="M220 385 C213 374 197 374 197 385 C197 396 213 396 220 385 C227 374 243 374 243 385 C243 396 227 396 220 385 Z" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round"/>';
   // 小精靈（戴聖誕帽、圍巾）
   s += '<g id="ppKid">';
   s += '<ellipse cx="110" cy="408" rx="52" ry="6" fill="rgba(38,35,80,0.15)"/>';
@@ -349,47 +364,78 @@ h1 .wave { display: block; width: min(600px, 44vw); height: 14px; margin-top: -2
   // 對話泡泡
   s += '<g id="ppBubble" opacity="0"><rect x="196" y="98" width="250" height="62" rx="31" fill="#FFFDF8" stroke="' + INK + '" stroke-width="4"/><path d="M214 152 L196 176 L236 156 Z" fill="#FFFDF8" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/><path d="M212 154 H236" stroke="#FFFDF8" stroke-width="6"/>' +
     '<text id="ppSay" x="321" y="139" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-weight="900" font-size="28" fill="' + INK + '"></text></g>';
-  // 倒數 5 秒
-  s += '<g id="ppCount" opacity="0"><circle r="42" fill="#F9C94E" stroke="' + INK + '" stroke-width="5"/><circle id="ppRing" r="34" fill="none" stroke="#D9583B" stroke-width="7" stroke-linecap="round" transform="rotate(-90)" stroke-dasharray="213.6" stroke-dashoffset="0"/>' +
-    '<text id="ppNum" y="15" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-weight="900" font-size="44" fill="' + INK + '">5</text></g>';
+  // 前層的球：拿在手上、掉到桌子前面
+  for (b0 = 0; b0 < BALLS; b0++) s += ballShape('ppFront' + b0);
   s += '<g id="ppWin" opacity="0"><text id="ppWinTxt" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-weight="900" font-size="40" fill="#D9583B" stroke="' + INK + '" stroke-width="9" paint-order="stroke fill" stroke-linejoin="round">成功！</text></g>';
   s += '<g id="ppConfetti"></g>';
   scene.innerHTML = s;
 
   function $(id) { return document.getElementById(id); }
-  var ball = $('ppBall'), shadow = $('ppShadow'), puff = $('ppPuff'), arm = $('ppArm'), kid = $('ppKid');
-  var bubble = $('ppBubble'), say = $('ppSay'), cnt = $('ppCount'), ring = $('ppRing'), num = $('ppNum');
+  var arm = $('ppArm'), kid = $('ppKid');
+  var bubble = $('ppBubble'), say = $('ppSay'), ring = $('ppRing'), num = $('ppNum'), timer = $('ppTimer');
   var win = $('ppWin'), winTxt = $('ppWinTxt'), conf = $('ppConfetti');
-  var SHOULDER = [140, 312], ARM = 46;
-  // 三輪示範：4 中 3、4 中 2、4 中 1（-1 代表沒進）
-  var SEQ = [0, -1, 2, 1, 1, -1, 3, -1, -1, 0, -1, -1], MISS_AIM = [2, 3], RESULT_HOLD = 3.2;
   var ruleRows = document.querySelectorAll('.pp-list li');
-  function roundOf(i) { return Math.floor(i / 4); }
-  function hitsIn(r) { var n = 0; for (var k = r * 4; k < r * 4 + 4; k++) if (SEQ[k] >= 0) n++; return n; }
-  function resultOf(n) { return n >= 3 ? ['4 中 ' + n + '：獲得 2 個配件！', 2, '#E8453C'] : n === 2 ? ['4 中 2：獲得 1 個配件！', 1, '#8E7CF0'] : n === 1 ? ['4 中 1：再玩一次！', 0, '#5BBFA0'] : ['再接再厲！', -1, '#A8A2B8']; }
-  function setSlot(q, st) {
-    var g = $('ppSlot' + q);
-    g.querySelector('.sl-empty').style.opacity = st === '' ? 1 : 0;
-    g.querySelector('.sl-hit').style.opacity = st === 'hit' ? 1 : 0;
-    g.querySelector('.sl-miss').style.opacity = st === 'miss' ? 1 : 0;
-  }
-  var si = 0, missN = 0, t0 = null, bits = [], lastWin = false;
+  var SHOULDER = [140, 312], ARM = 46, TY = TOP - BR, FLOOR = 408 - BR;
+  // 示範 3 輪：LEAD 預備 → PLAY（加快播放的 30 秒）→ HOLD 看結果；每 STEP 秒丟一球，REL 是出手的時間點
+  var SEC = 30, LEAD = 1.4, PLAY = 10.4, HOLD = 4.4, STEP = 1.15, REL = 0.66;
+  // 數字＝投進第幾個容器（0 起算）；'r1'＝打到那個容器的邊緣彈開；'o'＝飛過頭；'s'＝太短
+  var ROUNDS = [
+    { name: '第 1 位挑戰者', th: [0, 's', 'o', 2, 'r1', 'o', 'r3', 's'] },
+    { name: '第 1 位挑戰者・再玩一次', th: [1, 'r0', 0, 'o', 's', 2, 'r3', 'o'] },
+    { name: '第 2 位挑戰者', th: [0, 1, 's', 2, 'r3', 'o', 'r3', 3] }
+  ];
+  function resultOf(n) { return n >= 4 ? ['4 中 4：獲得 2 個配件！', 2, '#E8453C'] : n === 3 ? ['4 中 3：獲得 1 個配件！', 1, '#8E7CF0'] : n === 2 ? ['4 中 2：再玩一次！', 0, '#5BBFA0'] : ['下次加油！', -1, '#A8A2B8']; }
+
   function ease(u) { return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; }
   function clamp(u) { return Math.max(0, Math.min(1, u)); }
   function arc(p0, p1, h, u) { return [p0[0] + (p1[0] - p0[0]) * u, p0[1] + (p1[1] - p0[1]) * u - h * 4 * u * (1 - u)]; }
-  function handAt(deg) { var a = deg * Math.PI / 180; return [SHOULDER[0] + Math.cos(a) * ARM, SHOULDER[1] + Math.sin(a) * ARM]; }
-  function setBall(p, vis) {
-    ball.setAttribute('transform', 'translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ')');
-    ball.style.opacity = vis === false ? 0 : 1;
-    var onTable = p[0] > 230 && p[0] < 1550 && vis !== false;
-    var hgt = Math.max(0, TOP - BR - p[1]);
-    shadow.setAttribute('cx', p[0].toFixed(1));
-    shadow.style.opacity = onTable ? Math.max(0.15, 1 - hgt / 220) : 0;
-    shadow.setAttribute('rx', (10 * Math.max(0.5, 1 - hgt / 300)).toFixed(1));
+  function handAt(deg) { var a = deg * Math.PI / 180; return [SHOULDER[0] + Math.cos(a) * (ARM + 13), SHOULDER[1] + Math.sin(a) * (ARM + 13)]; }
+  var HAND = handAt(-15);
+
+  // 每一球的路線：一段一段的彈跳（to 終點、h 弧高、d 秒數、front 在桌子前面）
+  function seg(x, y, h, d, front) { return { to: [x, y], h: h, d: d, front: !!front }; }
+  function route(what) {
+    var c, x, segs, hit = -1, knock = -1, ev;
+    if (what === 'o') { segs = [seg(642, TY, 70, 0.5), seg(1500, TY, 215, 0.66), seg(1660, 470, 70, 0.5)]; ev = 1.2; }
+    else if (what === 's') { segs = [seg(420, TY, 60, 0.45), seg(590, TY, 100, 0.48), seg(700, TY, 40, 0.32), seg(764, FLOOR, 24, 0.36, true), seg(804, FLOOR, 16, 0.26, true)]; ev = 1.3; }
+    else {
+      var k = typeof what === 'number' ? what : +what.charAt(1);
+      c = CONT[k]; x = c.x - c.mouth;
+      segs = [seg(230 + (c.x - 230) * 0.42, TY, 70, 0.5)];
+      if (typeof what === 'number') { hit = k; ev = 1.2; segs.push(seg(c.x, c.entry - BR, 160, 0.62), seg(c.x, c.rest, 0, 0.18)); }
+      else { knock = k; ev = 1.12; segs.push(seg(x - 5, c.entry - BR + 3, 160, 0.6), seg(x - 76, FLOOR, 58, 0.56, true), seg(x - 120, FLOOR, 18, 0.28, true)); }
+    }
+    var a = 0, bounces = [];
+    segs.forEach(function (g) { a += g.d; if (g.to[1] === TY || g.to[1] === FLOOR) bounces.push([a, g.to[0], g.to[1] + BR - 2]); });
+    return { segs: segs, hit: hit, knock: knock, ev: ev, bounces: bounces };
   }
-  function show(el, on) { el.style.opacity = on ? 1 : 0; }
+  ROUNDS.forEach(function (R) { R.r = R.th.map(route); });
+  function where(r, u) {   // 出手後 u 秒，球在哪裡
+    var a = HAND;
+    for (var k = 0; k < r.segs.length; k++) {
+      var g = r.segs[k];
+      if (u < g.d) return { p: arc(a, g.to, g.h, u / g.d), front: g.front, rest: 0 };
+      u -= g.d; a = g.to;
+    }
+    return { p: a, front: r.segs[r.segs.length - 1].front, rest: u + 0.001 };
+  }
+
+  function show(el, on) { el.style.opacity = on === true ? 1 : on || 0; }
   function talk(text) { if (text) { say.textContent = text; show(bubble, true); } else show(bubble, false); }
   function face(happy, sweat) { show($('ppHappy'), happy); show($('ppEyes'), !happy); show($('ppSweat'), sweat); }
+  function place(n, w, alpha) {
+    var back = $('ppBack' + n), front = $('ppFront' + n), sh = $('ppShade' + n);
+    if (!w) { show(back, 0); show(front, 0); show(sh, 0); return; }
+    var tr = 'translate(' + w.p[0].toFixed(1) + ' ' + w.p[1].toFixed(1) + ')';
+    back.setAttribute('transform', tr); front.setAttribute('transform', tr);
+    show(back, w.front ? 0 : alpha); show(front, w.front ? alpha : 0);
+    var ground = w.front ? FLOOR : TY, hgt = Math.max(0, ground - w.p[1]);
+    var on = !w.held && w.p[0] > 236 && w.p[0] < 1546;
+    sh.setAttribute('cx', w.p[0].toFixed(1)); sh.setAttribute('cy', ground + BR + 1);
+    sh.setAttribute('rx', (10 * Math.max(0.5, 1 - hgt / 300)).toFixed(1));
+    show(sh, on ? alpha * Math.max(0.15, 1 - hgt / 220) : 0);
+  }
+  var bits = [];
   function makeConfetti(x, y) {
     conf.innerHTML = ''; bits = [];
     var cols = ['#E8453C', '#F9C94E', '#5BBFA0', '#8E7CF0', '#F28FAE', '#7FC4F0'];
@@ -397,102 +443,93 @@ h1 .wave { display: block; width: min(600px, 44vw); height: 14px; margin-top: -2
       var r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
       r.setAttribute('width', 12); r.setAttribute('height', 6); r.setAttribute('rx', 2); r.setAttribute('fill', cols[k % cols.length]);
       conf.appendChild(r);
-      bits.push({ el: r, x: x, y: y, vx: (Math.random() - 0.5) * 520, vy: -260 - Math.random() * 260, rot: Math.random() * 360 });
+      bits.push({ el: r, x: x, y: y, vx: (Math.random() - 0.5) * 520, vy: -260 - Math.random() * 260, rot: Math.random() * 360, age: 0 });
     }
   }
-  var prevNow = null;
+
+  var ri = 0, t0 = null, prevNow = null, lastPop = -1;
   function frame(now) {
     if (t0 === null) t0 = now;
-    var dt = prevNow === null ? 0 : (now - prevNow) / 1000; prevNow = now;
-    var t = (now - t0) / 1000;
-    var tgt = SEQ[si], miss = tgt < 0;
-    var aim = miss ? MISS_AIM[missN % MISS_AIM.length] : tgt;
-    var total = (miss ? 4.4 : 7.6) + (si % 4 === 3 ? RESULT_HOLD : 0);
-    if (t > total) {
-      if (miss) missN++;
-      si = (si + 1) % SEQ.length; t0 = now; t = 0;
-      tgt = SEQ[si]; miss = tgt < 0; aim = miss ? MISS_AIM[missN % MISS_AIM.length] : tgt;
-      conf.innerHTML = ''; bits = []; lastWin = false;
-      for (var j = 0; j < CONT.length; j++) { $('ppC' + j).removeAttribute('transform'); $('ppB' + j).querySelector('.ppBin').removeAttribute('transform'); }
+    var dt = prevNow === null ? 0 : Math.min(0.05, (now - prevNow) / 1000); prevNow = now;
+    var t = (now - t0) / 1000, k;
+    if (t > LEAD + PLAY + HOLD) { ri = (ri + 1) % ROUNDS.length; t0 = now; t = 0; lastPop = -1; conf.innerHTML = ''; bits = []; }
+    var R = ROUNDS[ri], g = t - LEAD, over = g >= PLAY, showRes = g >= PLAY + 0.8;
+
+    // 30 秒倒數
+    var used = clamp(g / PLAY), left = Math.ceil(SEC * (1 - used) - 0.001), hurry = left <= 5;
+    num.textContent = left;
+    num.setAttribute('fill', hurry ? '#E8453C' : INK);
+    ring.setAttribute('stroke', hurry ? '#E8453C' : '#F9C94E');
+    ring.setAttribute('stroke-dashoffset', (502.65 * used).toFixed(1));
+    timer.setAttribute('transform', 'scale(' + (hurry && !over ? 1 + 0.05 * Math.abs(Math.sin(g * 9)) : 1).toFixed(3) + ')');
+    $('ppRound').textContent = R.name;
+
+    // 手臂：從桶子拿球 → 往後拉 → 出手 → 再拿下一顆
+    var i = Math.floor(g / STEP), u = g - i * STEP, deg;
+    if (g < 0) deg = -48 + 58 * ease(clamp((g + 0.3) / 0.3));
+    else if (i >= R.r.length) deg = 10 - 58 * ease(clamp((g - R.r.length * STEP) / 0.4));
+    else if (u < 0.2) deg = 10 + 34 * ease(u / 0.2);
+    else if (u < 0.54) deg = 44 - 124 * ease((u - 0.2) / 0.34);
+    else if (u < REL) deg = -80 + 65 * ease((u - 0.54) / (REL - 0.54));
+    else deg = -15 + 25 * ease(clamp((u - REL) / (STEP - REL)));
+    arm.setAttribute('transform', 'translate(' + SHOULDER[0] + ' ' + SHOULDER[1] + ') rotate(' + deg.toFixed(1) + ')');
+
+    // 每一顆球、落點小煙、容器搖晃
+    var got = [-1, -1, -1, -1], shake = [0, 0, 0, 0], last = null;
+    for (var n = 0; n < BALLS; n++) {
+      var v = g - n * STEP, r = R.r[n], puff = $('ppPuff' + n), pf = 0;
+      if (v < 0.2) { place(n, null); show(puff, 0); continue; }
+      if (v < REL) { place(n, { p: handAt(deg), front: true, held: true }, 1); show(puff, 0); continue; }
+      var f = v - REL, w = where(r, f);
+      place(n, w, r.hit >= 0 ? 1 : clamp(1 - w.rest / 0.3));
+      for (k = 0; k < r.bounces.length; k++) {
+        var z = (f - r.bounces[k][0]) / 0.3;
+        if (z >= 0 && z < 1) { puff.setAttribute('cx', r.bounces[k][1].toFixed(1)); puff.setAttribute('cy', r.bounces[k][2]); puff.setAttribute('rx', (12 + 20 * z).toFixed(1)); pf = (1 - z) * 0.9; }
+      }
+      show(puff, pf);
+      if (f >= r.ev) {
+        last = { hit: r.hit, ago: f - r.ev, n: n };
+        if (r.hit >= 0) got[r.hit] = f - r.ev;
+      }
+      var hitAt = f - 1.1, amp = r.hit >= 0 ? 5 : 2.6, who = r.hit >= 0 ? r.hit : r.knock;
+      if (who >= 0 && hitAt > 0 && hitAt < 1.4) shake[who] = Math.sin(hitAt * 14) * amp * Math.exp(-hitAt * 2.2);
     }
-    var c = CONT[aim];
-    var base = miss ? 4.4 : 7.6, showRes = si % 4 === 3 && t > base;
-    // 計分板：前面的球照結果顯示，這一球進了（撐住 5 秒）或沒進才標上
-    var ball0 = si - si % 4;
-    for (var q = 0; q < 4; q++) {
-      var k = ball0 + q, st = '';
-      if (k < si) st = SEQ[k] >= 0 ? 'hit' : 'miss';
-      else if (k === si) st = miss ? (t >= 2.2 ? 'miss' : '') : (t >= 5.1 ? 'hit' : '');
-      setSlot(q, st);
+    var count = 0;
+    for (k = 0; k < 4; k++) {
+      var ok = got[k] >= 0, pop = ok ? clamp(got[k] / 0.35) : 0;
+      if (ok) count++;
+      $('ppC' + k).setAttribute('transform', 'rotate(' + shake[k].toFixed(2) + ' ' + CONT[k].x + ' 300)');
+      var bd = $('ppB' + k);
+      show(bd.querySelector('.bd-no'), !ok); show(bd.querySelector('.bd-ok'), ok);
+      bd.querySelector('.ppBin').setAttribute('transform', 'scale(' + (1 + 0.4 * Math.sin(pop * Math.PI)).toFixed(3) + ')');
+      var sl = $('ppSlot' + k);
+      show(sl.querySelector('.sl-empty'), !ok); show(sl.querySelector('.sl-hit'), ok);
     }
-    $('ppRound').textContent = '第 ' + (roundOf(si) + 1) + ' 位挑戰者・每人 4 顆球';
-    var res = resultOf(hitsIn(roundOf(si)));
+    // 投進的瞬間：彩紙和「進了！」
+    var fresh = last && last.hit >= 0 && last.ago < 0.95;
+    if (last && last.hit >= 0 && last.n > lastPop) { lastPop = last.n; makeConfetti(CONT[last.hit].x, BADGE_Y); }
+    show(win, !!fresh);
+    if (fresh) { win.setAttribute('transform', 'translate(' + CONT[last.hit].x + ' ' + (BADGE_Y - 52 - 5 * Math.sin(last.ago * 8)).toFixed(1) + ')'); winTxt.textContent = '進了！'; }
+
+    // 時間到：公布結果，右邊對應的規則亮起來
+    var res = resultOf(count);
     show($('ppResult'), showRes);
     if (showRes) { $('ppResTxt').textContent = res[0]; $('ppResBg').setAttribute('fill', res[2]); }
-    for (var rr = 0; rr < ruleRows.length; rr++) ruleRows[rr].classList.toggle('on', showRes && rr === res[1]);
-    // 手臂：舉起 → 往後拉 → 出手 → 放下
-    var deg;
-    if (t < 0.45) deg = -40 - 80 * ease(t / 0.45);
-    else if (t < 0.6) deg = -120 + 105 * ease((t - 0.45) / 0.15);
-    else deg = -15 - 25 * ease(clamp((t - 0.6) / 0.6));
-    arm.setAttribute('transform', 'translate(' + SHOULDER[0] + ' ' + SHOULDER[1] + ') rotate(' + deg.toFixed(1) + ')');
-    var H = handAt(-15), B1 = [230 + (c.x - 230) * 0.42, TOP - BR];
-    // 球
-    puff.style.opacity = 0;
-    if (t < 0.6) setBall(handAt(deg));
-    else if (t < 1.15) setBall(arc(H, B1, 70, (t - 0.6) / 0.55));
-    else if (!miss) {
-      if (t < 1.85) setBall(arc(B1, [c.x, c.entry - BR], 160, (t - 1.15) / 0.7));
-      else setBall([c.x, c.entry - BR + (c.rest - c.entry + BR) * clamp((t - 1.85) / 0.22)]);
-    } else {
-      var B2 = [1500, TOP - BR];
-      if (t < 1.85) setBall(arc(B1, B2, 215, (t - 1.15) / 0.7));
-      else if (t < 2.45) setBall(arc(B2, [1660, 470], 70, (t - 1.85) / 0.6));
-      else setBall([1660, 470], false);
-    }
-    // 落點小煙
-    var pt = miss ? [[1.15, B1[0]], [1.85, 1500]] : [[1.15, B1[0]]];
-    pt.forEach(function (q) {
-      var u = (t - q[0]) / 0.3;
-      if (u >= 0 && u < 1) { puff.setAttribute('cx', q[1].toFixed(1)); puff.setAttribute('rx', (12 + 20 * u).toFixed(1)); puff.style.opacity = (1 - u) * 0.9; }
-    });
-    // 容器搖晃（但撐住不倒）
-    if (!miss) {
-      var w = t > 2.05 && t < 3.4 ? Math.sin((t - 2.05) * 14) * 5 * Math.exp(-(t - 2.05) * 2.2) : 0;
-      $('ppC' + aim).setAttribute('transform', 'rotate(' + w.toFixed(2) + ' ' + c.x + ' 300)');
-    }
-    // 倒數、成功
-    var counting = !miss && t >= 2.1 && t < 5.1;
-    show(cnt, counting);
-    for (var b = 0; b < CONT.length; b++) show($('ppB' + b), !(counting && b === aim));
-    if (counting) {
-      var el = t - 2.1;
-      cnt.setAttribute('transform', 'translate(' + c.x + ' ' + BADGE_Y + ')');
-      num.textContent = String(5 - Math.floor(el / 0.6));
-      ring.setAttribute('stroke-dashoffset', (213.6 * (el / 3)).toFixed(1));
-    }
-    var winning = !miss && t >= 5.1;
-    if (winning && !lastWin) { makeConfetti(c.x, BADGE_Y); lastWin = true; }
-    show(win, winning && t < 7.3);
-    if (winning) {
-      var pu = clamp((t - 5.1) / 0.35);
-      var sc = 1 + 0.45 * Math.sin(pu * Math.PI / 2) - (pu >= 1 ? 0.1 * Math.min(1, (t - 5.45) * 3) : 0);
-      $('ppB' + aim).querySelector('.ppBin').setAttribute('transform', 'scale(' + sc.toFixed(3) + ')');
-      win.setAttribute('transform', 'translate(' + c.x + ' ' + (BADGE_Y - 74 - 6 * Math.sin(t * 6)) + ')');
-      winTxt.textContent = '進了！';
-    }
+    for (k = 0; k < ruleRows.length; k++) ruleRows[k].classList.toggle('on', showRes && k === res[1]);
+
     // 小精靈表情與台詞
-    var jump = winning && t < 6.6 ? -Math.abs(Math.sin((t - 5.1) * 7)) * 16 : 0;
+    var jump = showRes && g < PLAY + 2.6 ? -Math.abs(Math.sin((g - PLAY - 0.8) * 7)) * 16 : 0;
     kid.setAttribute('transform', 'translate(0 ' + jump.toFixed(1) + ')');
-    if (t < 0.6) { talk('看我的～'); face(false, false); }
-    else if (t < 1.9) { talk(''); face(false, false); }
-    else if (miss) { talk(showRes ? (res[1] > 0 ? '拿配件囉！' : '再來一次！') : t > 2.2 ? '差一點！再來～' : ''); face(showRes, !showRes && t > 2.2); }
-    else if (t < 5.1) { talk('撐住！別倒～'); face(false, false); }
-    else { talk(showRes ? (res[1] > 0 ? '拿配件囉！' : res[1] === 0 ? '再來一次！' : '下次加油～') : '耶！進了！'); face(true, false); }
-    // 彩紙
+    if (g < 0) { talk('30 秒，開始！'); face(false, false); }
+    else if (showRes) { talk(res[1] > 0 ? '拿配件囉！' : '再玩一次！'); face(true, false); }
+    else if (over) { talk('時間到！'); face(false, false); }
+    else if (last && last.ago < 0.9) { talk(last.hit >= 0 ? '耶！進了！' : '沒關係，再丟！'); face(last.hit >= 0, last.hit < 0); }
+    else { talk(hurry ? '快快快！' : ''); face(false, false); }
+
     bits.forEach(function (p) {
-      p.vy += 900 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += 400 * dt;
+      p.age += dt; p.vy += 900 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += 400 * dt;
       p.el.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ') rotate(' + p.rot.toFixed(0) + ')');
+      p.el.style.opacity = clamp((1.3 - p.age) / 0.35);
     });
     requestAnimationFrame(frame);
   }
